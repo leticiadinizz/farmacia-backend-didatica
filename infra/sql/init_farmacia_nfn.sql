@@ -173,3 +173,24 @@ SELECT * FROM v_produtos_alerta;
 -- RETURNING p.id_produto, p.descricao, p.qtd_estoque;
 
 SELECT * FROM venda;
+
+--ps: to apenas alterando o nome de vendas pra pedidos
+ALTER TABLE venda RENAME TO pedido;
+ALTER TABLE item_venda RENAME TO item_pedido;
+
+ALTER TABLE item_pedido RENAME COLUMN id_venda TO id_pedido;
+
+ALTER TABLE item_pedido
+DROP CONSTRAINT item_venda_id_venda_fkey,
+ADD CONSTRAINT item_pedido_id_pedido_fkey
+FOREIGN KEY (id_pedido) REFERENCES pedido(id_pedido);
+
+SELECT conname 
+FROM pg_constraint 
+WHERE conrelid = 'item_pedido'::regclass;
+
+ALTER TABLE pedido RENAME COLUMN id_venda TO id_pedido;
+
+SELECT * FROM pedido;
+SELECT * FROM item_pedido;
+

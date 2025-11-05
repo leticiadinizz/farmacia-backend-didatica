@@ -12,8 +12,10 @@ router.get("/api", (req: Request, res: Response) => {
 });
 
 // CLIENTES  <= ADICIONE
-router.get("/clientes", ClienteController.todos);
-router.post("/clientes", ClienteController.novo);
+router.get("/lista/clientes", ClienteController.todos);
+router.post("/novo/cliente", ClienteController.novo);
+router.put("/clientes/:idCliente", ClienteController.atualizar);
+router.delete("/deletar/cliente", ClienteController.deletar);
 
 //PRODUTOS
 router.get("/produtos", ProdutoController.todos);
